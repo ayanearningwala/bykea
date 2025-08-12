@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bykea Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            padding: 1rem;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+
+        .bookings {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .booking-card {
+            border: 1px solid #e1e1e1;
+            border-radius: 5px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: 0.3s;
+        }
+
+        .booking-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-accepted {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-completed {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .new-booking-btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: 0.3s;
+        }
+
+        .new-booking-btn:hover {
+            background: #45a049;
+        }
+
+        .hero {
+            background: white; /* Updated: Plain white background */
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .booking-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        #fare-estimate {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .estimate-box {
+            text-align: center;
+            padding: 1rem;
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .estimate-box h3 {
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+
+        .fare-amount {
+            font-size: 2rem;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .login-container, .register-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .form-title {
+            text-align: center;
+            color: #4CAF50;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .error {
+            background: #ffe6e6;
+            color: #ff0000;
+            padding: 0.5rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.5rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .register-link, .login-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .register-link a, .login-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover, .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">Bykea Clone</a>
+            <div class="nav-links">
+                <a href="#login" id="loginLink">Login</a>
+                <a href="#register" id="registerLink">Register</a>
+                <a href="#dashboard" id="dashboardLink" class="hidden">Dashboard</a>
+                <a href="#home" id="homeLink" class="hidden">Home</a>
+                <a href="#logout" id="logoutLink" class="hidden">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <div id="login" class="login-container">
+        <h1 class="form-title">Login</h1>
+        <div id="error-message" class="error" style="display: none;"></div>
+
+        <form id="loginForm" onsubmit="return handleLogin(event)">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" name="login" class="btn" id="loginBtn">Login</button>
+        </form>
+
+        <div class="register-link">
+            Don't have an account? <a href="#register" id="registerHereLink">Register here</a>
+        </div>
+    </div>
+
+    <div id="register" class="register-container hidden">
+        <h1 class="form-title">Register</h1>
+        <div id="message" style="display: none;"></div>
+
+        <form id="registerForm" onsubmit="return handleRegister(event)">
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" name="register" class="btn" id="registerBtn">Register</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a href="#login" id="loginHereLink">Login here</a>
+        </div>
+    </div>
+
+    <div id="booking" class="hero hidden">
+        <form class="booking-form" id="bookingForm" onsubmit="return false;">
+            <h2 style="text-align: center; margin-bottom: 1.5rem; color: #4CAF50;">Book a Ride or Delivery</h2>
+
+            <div class="form-group">
+                <label for="service_type">Service Type</label>
+                <select id="service_type" name="service_type" required>
+                    <option value="ride">Bike Ride</option>
+                    <option value="delivery">Delivery</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="pickup">Pickup Location</label>
+                <input type="text" id="pickup" name="pickup" required placeholder="Enter pickup location">
+            </div>
+
+            <div class="form-group">
+                <label for="dropoff">Drop-off Location</label>
+                <input type="text" id="dropoff" name="dropoff" required placeholder="Enter drop-off location">
+            </div>
+
+            <input type="hidden" name="fare" id="fare_input">
+            <button type="button" onclick="calculateFare()" class="btn">Calculate Fare</button>
+            <button type="button" onclick="submitBooking()" id="submit_btn" class="btn" style="display: none; margin-top: 1rem;">Confirm Booking</button>
+
+            <div id="fare-estimate"></div>
+        </form>
+    </div>
+
+    <div id="dashboard" class="container hidden">
+        <div class="welcome-section">
+            <h1>Welcome, <span id="userName">User</span>!</h1>
+            <p>Manage your rides and deliveries from your personal dashboard.</p>
+        </div>
+
+        <a href="#booking" class="new-booking-btn">Book New Ride/Delivery</a>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <p id="totalBookings">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Active Bookings</h3>
+                <p id="activeBookings">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Completed Rides</h3>
+                <p>0</p>
+            </div>
+        </div>
+
+        <div class="bookings">
+            <h2>Recent Bookings</h2>
+            <div id="recentBookings">
+                <!-- Bookings will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulate user session
+        let isLoggedIn = false;
+        let userName = '';
+
+        // Track bookings
+        let bookings = [];
+        let totalBookings = 0;
+        let activeBookings = 0;
+
+        // Show login and register links initially
+        document.getElementById('loginLink').classList.remove('hidden');
+        document.getElementById('registerLink').classList.remove('hidden');
+
+        // Hide other sections initially
+        document.getElementById('booking').classList.add('hidden');
+        document.getElementById('dashboard').classList.add('hidden');
+        document.getElementById('homeLink').classList.add('hidden');
+        document.getElementById('logoutLink').classList.add('hidden');
+
+        // Handle "Register here" link click
+        document.getElementById('registerHereLink').addEventListener('click', () => {
+            document.getElementById('login').classList.add('hidden');
+            document.getElementById('register').classList.remove('hidden');
+        });
+
+        // Handle "Login here" link click
+        document.getElementById('loginHereLink').addEventListener('click', () => {
+            document.getElementById('register').classList.add('hidden');
+            document.getElementById('login').classList.remove('hidden');
+        });
+
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const loginBtn = document.getElementById('loginBtn');
+            const errorDiv = document.getElementById('error-message');
+
+            // Disable button and show loading state
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = 'Logging in...';
+            errorDiv.style.display = 'none';
+
+            // Simulate login success
+            setTimeout(() => {
+                isLoggedIn = true;
+                userName = document.getElementById('email').value.split('@')[0]; // Extract username from email
+                document.getElementById('userName').textContent = userName;
+
+                // Hide login and register links
+                document.getElementById('loginLink').classList.add('hidden');
+                document.getElementById('registerLink').classList.add('hidden');
+
+                // Show booking and dashboard links
+                document.getElementById('dashboardLink').classList.remove('hidden');
+                document.getElementById('homeLink').classList.remove('hidden');
+                document.getElementById('logoutLink').classList.remove('hidden');
+
+                // Show booking page
+                document.getElementById('login').classList.add('hidden');
+                document.getElementById('booking').classList.remove('hidden');
+
+                // Re-enable button and restore text
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = 'Login';
+            }, 1000);
+
+            return false;
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+
+            const registerBtn = document.getElementById('registerBtn');
+            const messageDiv = document.getElementById('message');
+
+            // Disable button and show loading state
+            registerBtn.disabled = true;
+            registerBtn.innerHTML = 'Processing...';
+            messageDiv.style.display = 'none';
+
+            // Simulate registration success
+            setTimeout(() => {
+                messageDiv.style.display = 'block';
+                messageDiv.className = 'success';
+                messageDiv.innerHTML = 'Registration successful! Redirecting to login page...';
+
+                // Clear form
+                document.getElementById('registerForm').reset();
+
+                // Redirect to login page after 2 seconds
+                setTimeout(() => {
+                    document.getElementById('register').classList.add('hidden');
+                    document.getElementById('login').classList.remove('hidden');
+                }, 2000);
+
+                // Re-enable button and restore text
+                registerBtn.disabled = false;
+                registerBtn.innerHTML = 'Register';
+            }, 1000);
+
+            return false;
+        }
+
+        function calculateFare() {
+            const pickup = document.getElementById('pickup').value;
+            const dropoff = document.getElementById('dropoff').value;
+
+            if (!pickup || !dropoff) {
+                alert('Please enter both pickup and drop-off locations');
+                return;
+            }
+
+            const distance = Math.random() * 10 + 1;
+            const baseRate = 50;
+            const perKmRate = 15;
+            const fare = baseRate + (distance * perKmRate);
+
+            document.getElementById('fare_input').value = fare.toFixed(2);
+            const fareEstimate = document.getElementById('fare-estimate');
+            fareEstimate.style.display = 'block';
+            fareEstimate.innerHTML = `
+                <div class="estimate-box">
+                    <h3>Estimated Fare</h3>
+                    <p class="fare-amount">Rs. ${fare.toFixed(2)}</p>
+                    <p style="color: #666; margin-top: 0.5rem;">Distance: ${distance.toFixed(1)} km</p>
+                </div>
+            `;
+
+            document.getElementById('submit_btn').style.display = 'block';
+        }
+
+        function submitBooking() {
+            const submitBtn = document.getElementById('submit_btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Processing...';
+
+            // Simulate booking success
+            setTimeout(() => {
+                // Create a new booking
+                const booking = {
+                    id: bookings.length + 1,
+                    service_type: document.getElementById('service_type').value,
+                    pickup: document.getElementById('pickup').value,
+                    dropoff: document.getElementById('dropoff').value,
+                    fare: document.getElementById('fare_input').value,
+                    status: 'pending',
+                    date: new Date().toLocaleString()
+                };
+
+                // Add booking to the list
+                bookings.push(booking);
+                totalBookings++;
+                activeBookings++;
+
+                // Update counters
+                document.getElementById('totalBookings').textContent = totalBookings;
+                document.getElementById('activeBookings').textContent = activeBookings;
+
+                // Add booking to recent bookings
+                const recentBookings = document.getElementById('recentBookings');
+                const bookingCard = document.createElement('div');
+                bookingCard.className = 'booking-card';
+                bookingCard.innerHTML = `
+                    <div class="booking-header">
+                        <h3>${booking.service_type}</h3>
+                        <span class="status status-pending">Pending</span>
+                    </div>
+                    <p><strong>From:</strong> ${booking.pickup}</p>
+                    <p><strong>To:</strong> ${booking.dropoff}</p>
+                    <p><strong>Fare:</strong> Rs. ${booking.fare}</p>
+                    <p><strong>Date:</strong> ${booking.date}</p>
+                `;
+                recentBookings.prepend(bookingCard);
+
+                // Show success message
+                alert('Booking successful! Redirecting to dashboard...');
+                document.getElementById('booking').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+
+                // Re-enable button and restore text
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Confirm Booking';
+            }, 1000);
+        }
+
+        // Navigation handling
+        document.getElementById('dashboardLink').addEventListener('click', () => {
+            document.getElementById('booking').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('dashboardLink').classList.add('hidden');
+            document.getElementById('homeLink').classList.remove('hidden');
+        });
+
+        document.getElementById('homeLink').addEventListener('click', () => {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('booking').classList.remove('hidden');
+            document.getElementById('homeLink').classList.add('hidden');
+            document.getElementById('dashboardLink').classList.remove('hidden');
+        });
+
+        document.getElementById('logoutLink').addEventListener('click', () => {
+            isLoggedIn = false;
+            userName = '';
+            bookings = [];
+            totalBookings = 0;
+            activeBookings = 0;
+
+            // Reset counters
+            document.getElementById('totalBookings').textContent = 0;
+            document.getElementById('activeBookings').textContent = 0;
+
+            // Clear recent bookings
+            document.getElementById('recentBookings').innerHTML = '';
+
+            // Hide sections
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('booking').classList.add('hidden');
+            document.getElementById('login').classList.remove('hidden');
+            document.getElementById('dashboardLink').classList.add('hidden');
+            document.getElementById('homeLink').classList.add('hidden');
+            document.getElementById('logoutLink').classList.add('hidden');
+            document.getElementById('loginLink').classList.remove('hidden');
+            document.getElementById('registerLink').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
